@@ -1,0 +1,232 @@
+# OpenCode Installation Guide
+
+![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D4?logo=windows&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+![OpenCode](https://img.shields.io/badge/OpenCode-v2-181717?logo=github&logoColor=white)
+
+A beginner-friendly, complete installation guide for **OpenCode** on Windows — with a long-term memory plugin, **REA** reverse-engineering tools, Ghidra, and Java. It also walks you through getting your **own free API keys** from NVIDIA and Google Gemini.
+
+**No second computer is needed.** There is no host PC to rent, nothing in the cloud, and nothing that has to stay switched on for anyone else. Everything runs on your own Windows machine.
+
+---
+
+## Contents
+
+- [What you get](#what-you-get)
+- [Requirements](#requirements)
+- [Quick start](#quick-start)
+- [Manual installation](#manual-installation)
+- [Get your own API keys (free)](#get-your-own-api-keys-free)
+  - [NVIDIA NIM](#nvidia-nim)
+  - [Google Gemini](#google-gemini)
+- [Use REA](#use-rea)
+- [Keep it updated](#keep-it-updated)
+- [Troubleshooting](#troubleshooting)
+- [Security](#security)
+- [License](#license)
+
+Full documents:
+
+| Document | What it covers |
+| --- | --- |
+| [START-HERE.md](START-HERE.md) | The complete beginner guide, every step explained. |
+| [LINKS-AND-MANUAL-SETUP.md](LINKS-AND-MANUAL-SETUP.md) | Official download links and click-by-click instructions for each tool. |
+| [docs/API-KEYS.md](docs/API-KEYS.md) | Detailed API-key walkthroughs for NVIDIA and Gemini. |
+| [SHARE-THIS.txt](SHARE-THIS.txt) | Short plain-text version of the steps. |
+
+---
+
+## What you get
+
+| Component | What it does |
+| --- | --- |
+| **Node.js** | The engine the installers need. |
+| **OpenCode** | The AI assistant that lives in your terminal. |
+| **opencode-mem** | A memory plugin — the assistant remembers between sessions. |
+| **Java 25** | The runtime Ghidra needs. |
+| **Ghidra 12.2** | Free tool that takes compiled programs apart. |
+| **REA** | Reverse-engineering tools for the assistant, plus a skill that teaches it how to use them. |
+
+---
+
+## Requirements
+
+- Windows 10 or 11
+- Internet connection
+- About 10 GB of free disk space
+- 30–60 minutes (mostly downloads)
+- Your own free account with a model provider — or use OpenCode's free models to start
+
+---
+
+## Quick start
+
+Clone or download this repository, then open a PowerShell window in the repository folder and run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+The installer performs these steps in order:
+
+1. Checks the environment
+2. Installs Node.js (LTS)
+3. Installs OpenCode (`npm install -g @opencode/cli`)
+4. Adds the memory plugin (`opencode plugin add opencode-mem`)
+5. Installs Java 25
+6. Downloads and extracts Ghidra 12.2 into `C:\Tools`
+7. Registers REA with OpenCode and installs its skill
+8. Runs a final check
+
+When it finishes, open a **new** PowerShell window and check the installation:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\verify.ps1
+```
+
+Every line should say `PASS`.
+
+---
+
+## Manual installation
+
+If you want to understand or perform each step yourself, follow:
+
+1. [START-HERE.md](START-HERE.md) — the complete guide, in order, with every command explained.
+2. [LINKS-AND-MANUAL-SETUP.md](LINKS-AND-MANUAL-SETUP.md) — every official download link and what to click.
+
+Everything is installed from official public sources. No personal configuration from any other machine is copied.
+
+---
+
+## Get your own API keys (free)
+
+> **Never share your API keys, paste them into chat, or commit them to Git.** Treat them like passwords. They are stored locally by OpenCode — see [Security](#security).
+
+Both providers below are already in OpenCode's model catalog, so no extra provider configuration is needed.
+
+### NVIDIA NIM
+
+NVIDIA offers free hosted model endpoints for prototyping (rate-limited; no credit card required in the documented sign-up flow).
+
+1. Open **https://build.nvidia.com/** in your browser.
+2. Click **Sign In**. If you do not have an NVIDIA account, enter your email and create one. Signing in enrols you in the free NVIDIA Developer Program.
+3. Do one of the following:
+   - On any model page, click **Get API Key**; or
+   - Open **Settings → API Keys** and click **Generate API Key**.
+4. Copy the key. It usually starts with `nvapi-`. Store it somewhere safe.
+5. Connect it to OpenCode:
+
+   ```powershell
+   opencode auth login nvidia --method key
+   ```
+
+   Paste the key when prompted.
+
+6. Start OpenCode and choose a model:
+
+   ```powershell
+   opencode
+   ```
+
+   Then type `/models` and pick an `nvidia/...` model.
+
+Details: [NVIDIA Build API keys](https://build.nvidia.com/settings/api-keys) · [NVIDIA NIM models](https://build.nvidia.com/models)
+
+### Google Gemini
+
+Google AI Studio creates a default project and key for new users after accepting the terms.
+
+1. Open **https://aistudio.google.com/apikey** and sign in with your Google account.
+2. Accept the Terms of Service if asked. New users get a default Google Cloud project and an API key automatically.
+3. If you already use Google Cloud, AI Studio will not create a default project. Go to **Dashboard → Projects → Import projects**, select your project, and import it first.
+4. On the **API Keys** page, click **Create API key**, name it, choose the project, and click **Create key**.
+5. Copy the key and store it somewhere safe.
+   - New keys created in AI Studio are "auth keys" bound to a service account and restricted to the Gemini API by default. Old unrestricted "standard" keys may be rejected — create a new key if yours fails.
+6. Connect it to OpenCode:
+
+   ```powershell
+   opencode auth login google --method key
+   ```
+
+   Paste the key when prompted.
+
+7. Start OpenCode and choose a model:
+
+   ```powershell
+   opencode
+   ```
+
+   Then type `/models` and pick a `google/...` model (for example `google/gemini-3.5-flash-lite`).
+
+Details: [Create a Gemini API key](https://aistudio.google.com/apikey) · [Using Gemini API keys](https://ai.google.dev/gemini-api/docs/api-key)
+
+Full click-by-click versions of both walkthroughs are in [docs/API-KEYS.md](docs/API-KEYS.md).
+
+---
+
+## Use REA
+
+Start OpenCode in the folder you want to work in:
+
+```powershell
+cd "C:\Users\<your-name>\Documents\some-project"
+opencode
+```
+
+Then ask, for example:
+
+> Use REA to inspect this program and explain what it does. Show me the evidence.
+
+REA returns evidence — the facts it actually found — plus any limitations on what it could see.
+
+Useful commands inside OpenCode:
+
+| Command | What it does |
+| --- | --- |
+| `/help` | Show all commands. |
+| `/connect` | Add or change a provider account. |
+| `/models` | Choose a model. |
+| `Tab` | Switch between build mode and read-only plan mode. |
+| `Ctrl+C` | Stop the assistant. |
+| `exit` | Leave OpenCode. |
+
+---
+
+## Keep it updated
+
+```powershell
+opencode upgrade
+npx --yes rea-agents@latest setup --client opencode --yes
+npx --yes rea-agents@latest doctor --client opencode --json
+```
+
+---
+
+## Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| `'node' is not recognized` | Close PowerShell and open a new window. If still failing, reinstall Node.js from https://nodejs.org (LTS). |
+| `'opencode' is not recognized` | New PowerShell window. Verify you installed `@opencode/cli`, not `opencode-ai`. |
+| `winget is not recognized` | Install tools manually using [LINKS-AND-MANUAL-SETUP.md](LINKS-AND-MANUAL-SETUP.md). |
+| Ghidra download is slow | It is about 543 MB. Wait, or use the direct link in [LINKS-AND-MANUAL-SETUP.md](LINKS-AND-MANUAL-SETUP.md). |
+| REA reports Ghidra/Java missing | Recheck the `GHIDRA_INSTALL_DIR` and `JAVA_HOME` paths and rerun the REA setup command. |
+| API key rejected | Create a fresh key at the provider's site and reconnect with `opencode auth login <provider> --method key`. |
+
+Full troubleshooting: [START-HERE.md](START-HERE.md#troubleshooting).
+
+---
+
+## Security
+
+- API keys are credentials. Never commit them, paste them in issues, or send them to anyone.
+- This repository contains **no keys, passwords, or personal configuration**.
+- A [.gitignore](.gitignore) is included to help prevent accidental commits of local secrets.
+- OpenCode stores connected credentials in its local database, not in this repository. Manage them with `opencode auth list`, `opencode auth switch`, and `opencode auth logout`.
+
+---
+
+## License
+
+[MIT](LICENSE)

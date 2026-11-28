@@ -1,0 +1,20 @@
+# Never commit credentials or local secrets
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.*
+credentials.json
+
+# Local OpenCode configuration may contain connected-account references
+opencode.json
+opencode.jsonc
+
+# Logs and temporary files
+*.log
+*.tmp
+*.zip
+.DS_Store
+Thumbs.db
