@@ -20,6 +20,7 @@ A beginner-friendly, complete installation guide for **OpenCode** on Windows —
   - [NVIDIA NIM](#nvidia-nim)
   - [Google Gemini](#google-gemini)
 - [Use REA](#use-rea)
+- [Use it from your phone (iOS and Android)](#use-it-from-your-phone-ios-and-android)
 - [Keep it updated](#keep-it-updated)
 - [Troubleshooting](#troubleshooting)
 - [Security](#security)
@@ -32,6 +33,7 @@ Full documents:
 | [START-HERE.md](START-HERE.md) | The complete beginner guide, every step explained. |
 | [LINKS-AND-MANUAL-SETUP.md](LINKS-AND-MANUAL-SETUP.md) | Official download links and click-by-click instructions for each tool. |
 | [docs/API-KEYS.md](docs/API-KEYS.md) | Detailed API-key walkthroughs for NVIDIA and Gemini. |
+| [docs/MOBILE-SETUP.md](docs/MOBILE-SETUP.md) | iPhone/Android app installation and pairing with your PC. |
 | [SHARE-THIS.txt](SHARE-THIS.txt) | Short plain-text version of the steps. |
 
 ---
@@ -190,6 +192,44 @@ Useful commands inside OpenCode:
 | `Tab` | Switch between build mode and read-only plan mode. |
 | `Ctrl+C` | Stop the assistant. |
 | `exit` | Leave OpenCode. |
+
+---
+
+## Use it from your phone (iOS and Android)
+
+The mobile app is a **remote control** for the OpenCode running on your Windows PC — it is not a separate assistant. Your PC must stay on; the phone just shows and steers your sessions.
+
+**Install the app**
+
+- **Android:** [Google Play — OpenCode](https://play.google.com/store/apps/details?id=ai.opencode.mobilecode). Check the developer is **Anomaly Innovations, Inc.**
+- **iPhone:** [TestFlight public beta](https://testflight.apple.com/join/M9eFEE1q) (install TestFlight first).
+
+**Pair it with your PC**
+
+On your Windows PC, in PowerShell:
+
+```powershell
+opencode pair --remote
+```
+
+Scan the QR code with the app (or paste the one-time link). The code/link works **once** and expires in **5 minutes**. `--remote` works from any network.
+
+For **same Wi-Fi only**, run this once on the PC:
+
+```powershell
+opencode service set hostname 0.0.0.0
+```
+
+then run `opencode pair` and scan the code.
+
+**Notes**
+
+- The PC must stay powered on. Closing PowerShell is fine.
+- Pairing lasts 30 days; re-pair when it expires.
+- No API keys go on the phone — they stay on the PC.
+- Never share the QR code, pairing link, or service password.
+
+Full details: [docs/MOBILE-SETUP.md](docs/MOBILE-SETUP.md).
 
 ---
 

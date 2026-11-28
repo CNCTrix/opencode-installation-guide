@@ -334,6 +334,25 @@ Each piece prints PASS or FAIL. Green across the board means you are done — fi
 
 ---
 
+## Use it from your phone (optional)
+
+The app is a **remote control** for OpenCode on your PC — it is not a separate assistant. Your PC must stay on; the phone shows and steers your sessions.
+
+- **Android:** Google Play → **OpenCode** by **Anomaly Innovations, Inc.** (https://play.google.com/store/apps/details?id=ai.opencode.mobilecode)
+- **iPhone:** install **TestFlight**, then open https://testflight.apple.com/join/M9eFEE1q
+
+On the PC, in PowerShell:
+
+```powershell
+opencode pair --remote
+```
+
+Scan the QR code with the app (or paste the one-time link). It works once and expires in 5 minutes. `--remote` works from any network. For same Wi-Fi only, run `opencode service set hostname 0.0.0.0` once, then `opencode pair`.
+
+Never share the QR code or pairing link. Full details: `docs/MOBILE-SETUP.md`.
+
+---
+
 ## What all these words mean
 
 Short dictionary — you do not need to memorize any of it.

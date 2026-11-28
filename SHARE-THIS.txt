@@ -120,6 +120,17 @@ IF SOMETHING LOOKS WRONG
       Run the verify.ps1 check from step 5 and read the FAIL line.
 
 
+PHONE APP (OPTIONAL)
+
+  Android: Google Play -> OpenCode by Anomaly Innovations, Inc.
+  iPhone:  install TestFlight, then https://testflight.apple.com/join/M9eFEE1q
+  On the PC run: opencode pair --remote
+  Scan the QR code with the app (or paste the link). Works once, expires in 5 minutes.
+  Your PC must stay ON. Same Wi-Fi only: run opencode service set hostname 0.0.0.0
+  once, then opencode pair. Never share the QR code or pairing link.
+  Full steps are in docs/MOBILE-SETUP.md.
+
+
 LATER, TO KEEP IT UPDATED
 
   opencode upgrade                                          update the assistant
