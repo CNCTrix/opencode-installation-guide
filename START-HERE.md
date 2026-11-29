@@ -148,6 +148,7 @@ You do **not** need this to chat with OpenCode. It is only for the deeper revers
 The other docs in this repo cover the details: command-line setup, the memory plugin, REA, Ghidra, and Java. You do **not** need any of that to use OpenCode like a normal AI app. Come back only if you want those extras later.
 
 - [README.md](README.md)
+- [docs/OLDER-PC.md](docs/OLDER-PC.md)
 - [docs/HOW-TO-USE.md](docs/HOW-TO-USE.md)
 - [docs/API-KEYS.md](docs/API-KEYS.md)
 - [docs/MOBILE-SETUP.md](docs/MOBILE-SETUP.md)

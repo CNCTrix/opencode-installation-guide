@@ -99,6 +99,7 @@ These are **not needed** to use OpenCode like a normal AI app. They are here onl
 
 | Document | What it covers |
 | --- | --- |
+| [docs/OLDER-PC.md](docs/OLDER-PC.md) | Older hardware tips, automatic low-spec tuning, minimums. |
 | [docs/HOW-TO-USE.md](docs/HOW-TO-USE.md) | Everyday use, prompt examples, troubleshooting. |
 | [docs/API-KEYS.md](docs/API-KEYS.md) | Detailed NVIDIA and Gemini key walkthroughs. |
 | [docs/MOBILE-SETUP.md](docs/MOBILE-SETUP.md) | Phone app install and pairing details. |

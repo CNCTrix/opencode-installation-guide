@@ -115,6 +115,21 @@ if (-not (Test-Command 'winget')) {
     Write-Warn "winget is not available. Install Node.js and Java manually (see the guide's Troubleshooting section)."
 }
 
+# Low-spec detection: older CPUs and small amounts of RAM get lighter defaults.
+$ramGB = 0
+$cpuCount = 0
+try {
+    $ramGB = [math]::Round(((Get-CimInstance Win32_OperatingSystem).TotalVisibleMemorySize) / 1MB, 1)
+    $cpuCount = (Get-CimInstance Win32_ComputerSystem).NumberOfLogicalProcessors
+} catch { }
+$isLowSpec = ($ramGB -gt 0 -and $ramGB -lt 8) -or ($cpuCount -gt 0 -and $cpuCount -le 4)
+$nodeWingetId = if ($isLowSpec) { 'OpenJS.NodeJS.22' } else { 'OpenJS.NodeJS.LTS' }
+
+if ($ramGB -gt 0) { Write-Ok "Detected RAM: $ramGB GB, logical CPUs: $cpuCount" }
+if ($isLowSpec) {
+    Write-Warn "Low-spec tuning enabled: Node.js 22 and a smaller Ghidra memory cap will be used."
+}
+
 # ---------------------------------------------------------------------------
 Write-Step 2 "Install Node.js (the engine used by the installers)"
 $nodeVersion = Get-NodeVersion
@@ -123,14 +138,14 @@ if (Test-NodeAcceptable $nodeVersion) {
 } else {
     if ($nodeVersion) { Write-Warn "Node.js $nodeVersion is too old; installing a current version." }
     if (Test-Command 'winget') {
-        Write-Host "  ... installing Node.js LTS with winget" -ForegroundColor DarkGray
-        & winget install --id OpenJS.NodeJS.LTS --exact --accept-source-agreements --accept-package-agreements
+        Write-Host "  ... installing $nodeWingetId with winget" -ForegroundColor DarkGray
+        & winget install --id $nodeWingetId --exact --accept-source-agreements --accept-package-agreements
         Refresh-Path
         $nodeVersion = Get-NodeVersion
         if ($nodeVersion) { Write-Ok "Node.js $nodeVersion installed." }
         else { Write-Fail "Node.js was not found after installation." "Step 2" }
     } else {
-        Write-Fail "Install Node.js LTS from https://nodejs.org, then run this script again." "Step 2"
+        Write-Fail "Install Node.js from https://nodejs.org (LTS, or version 22 on older PCs), then run this script again." "Step 2"
     }
 }
 
@@ -224,6 +239,19 @@ if (Test-Path (Join-Path $defaultDir 'support\launch.bat')) {
     } catch {
         Write-Fail "Could not install Ghidra automatically: $($_.Exception.Message)" "Step 6"
         Write-Warn "Download it manually from https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build and extract into C:\Tools"
+    }
+}
+
+# Cap Ghidra's Java heap on smaller machines so it does not exhaust RAM.
+if ($ghidraDir -and $ramGB -gt 0 -and $ramGB -lt 10) {
+    $cap = if ($ramGB -lt 6) { '1G' } else { '2G' }
+    $existingCap = [Environment]::GetEnvironmentVariable('GHIDRA_MAXMEM', 'User')
+    if ($existingCap) {
+        Write-Ok "Keeping existing GHIDRA_MAXMEM setting: $existingCap"
+    } else {
+        [Environment]::SetEnvironmentVariable('GHIDRA_MAXMEM', $cap, 'User')
+        $env:GHIDRA_MAXMEM = $cap
+        Write-Ok "Capped Ghidra memory at $cap for this PC (restart OpenCode to apply)."
     }
 }
 

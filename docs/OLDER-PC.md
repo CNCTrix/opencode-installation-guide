@@ -1,0 +1,58 @@
+# Older gaming PC — what to expect and how to keep it fast
+
+This setup works on older hardware as long as the PC is **64-bit Windows 10 build 1809 or later** (or Windows 11). An older GPU does not matter — none of these tools need a modern graphics card.
+
+## Minimum vs comfortable
+
+| | Minimum | Comfortable |
+| --- | --- | --- |
+| RAM | 4 GB | 8 GB or more |
+| CPU | 64-bit x64 | 4+ logical CPUs |
+| Disk | ~10 GB free | SSD with 20 GB free |
+| OS | Windows 10 build 1809+ | Windows 11 |
+
+Check your Windows version: press **Windows key + R**, type `winver`, press Enter.
+
+## What the installer does automatically
+
+`SETUP-EXTRAS.bat` now detects the machine:
+
+- **Under 8 GB RAM or 4 or fewer logical CPUs** → installs **Node.js 22** instead of Node 26. REA supports Node 22, and it is a safer choice on older machines.
+- **Under 10 GB RAM** → sets a `GHIDRA_MAXMEM` user environment variable to cap Ghidra's Java heap:
+  - under 6 GB RAM → `1G`
+  - 6–10 GB RAM → `2G`
+- It never overwrites a `GHIDRA_MAXMEM` value you already set yourself.
+
+**Restart OpenCode (or sign out and back in to Windows) after setup** so the new environment variable is visible to the app.
+
+## Practical tips for an older PC
+
+1. **Use the Windows app normally.** Chatting uses very little local CPU — the model runs in the cloud.
+2. **Close other heavy programs** before a Ghidra analysis: games, browsers with many tabs, video editors.
+3. **Start with small targets.** Don't ask REA to analyze a huge game executable on a 4–8 GB machine. A small `.exe` or a JavaScript project is a better first test.
+4. **Use same-Wi-Fi phone pairing** instead of `--remote` if you don't need to be away from home. Pair from **Settings → Pairing** in the desktop app.
+5. **Choose lighter models** in `/models` if responses feel slow — for example a Flash/Lite model. Free models work fine.
+6. **Keep Windows updated.** Windows 10 must be build 1809 or newer for Ghidra 12.2.
+7. **Make sure Windows has a page file** enabled (the default is fine). Very low RAM with no page file causes crashes.
+8. **Restart after installation** so Java, Node, and the memory cap are all picked up.
+9. **If Ghidra is too slow**, skip the extras entirely. The Windows app still works as a normal AI assistant without them. Just don't run `SETUP-EXTRAS.bat`.
+
+## GPU notes
+
+An older GPU is fine — including **GTX 10-series cards** (1060, 1070, 1080, etc.), older GTX cards, or integrated graphics. This setup does **not** use the GPU for AI or analysis: the AI model runs in the cloud, and Ghidra's Java UI is not meaningfully GPU-accelerated. A GTX 10-series card will give the same result here as an RTX 30-series card.
+
+If the desktop app looks sluggish, turn off transparency effects in Windows Settings → Personalization → Colors.
+
+## Known limits on Windows
+
+REA's Windows Ghidra support is read-only/experimental: it can inspect native PE `.exe`/`.dll` files, DOS MZ programs, and some raw images, but it cannot save Ghidra annotations or use Hopper-only features. JavaScript/web analysis works fully.
+
+## If it still struggles
+
+Run the checkup:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\verify.ps1
+```
+
+Then check `docs/MOBILE-SETUP.md` or `docs/HOW-TO-USE.md` troubleshooting sections. If REA is the problem, the simplest fix on a very old PC is to skip the extras and use the desktop app alone.
