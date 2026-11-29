@@ -1,169 +1,82 @@
-START HERE
+START HERE - THE SIMPLE WAY
 
-WHAT THIS IS
+This is the whole setup: the OpenCode Windows app on your PC, the OpenCode app on your phone, and your own AI accounts. It works like any other AI app. You download it, open it, sign in, and talk to it.
 
-This puts a helpful assistant inside your own computer. You type a question in a text window and it answers. It can read files, write code, and run programs. It is called OpenCode.
+No commands. No terminal. Just clicking.
 
-We also add a notebook, so it remembers you between sessions, and a set of "x-ray glasses" called REA that let it look inside other programs and work out how they function, even without source code. The x-ray machine is a free program called Ghidra, which needs Java to run.
 
-You do not need a second computer. There is no "host PC" to buy or rent. The computer you are sitting at IS the whole setup. Nothing is in the cloud, nothing has to stay switched on for anyone else, and no other computer is involved. When your machine is off, everything is off. That is normal.
+1. INSTALL THE WINDOWS APP
 
+  - In your browser, open: https://opencode.ai/desktop
+  - Click "Download for Windows (x64)".
+  - Open the downloaded file. Click Next, Install, Finish.
+  - If Windows asks permission, click Yes.
+  - Open OpenCode from the Start menu.
 
-SET IT UP - IN ORDER
+Done when: the OpenCode app window opens.
 
-1. GET THE FOLDER ONTO YOUR COMPUTER
 
-I will send you a zip file called opencode-buddy-setup.zip. A zip is just a box holding several files.
+2. SIGN IN
 
-  - Put the zip in Documents.
-  - Right-click it -> Extract All -> Extract. This unpacks the box.
-  - Open the new opencode-buddy-setup folder. It should contain: START-HERE.md, install.ps1, verify.ps1. Keep them together.
+  - In the app, look for "Connect a provider", "Accounts", or "Settings / Providers".
+  - Choose a provider (Google, OpenAI, Anthropic, etc.).
+  - Sign in with YOUR OWN account in the browser window that opens.
+  - Or skip signing in and use the free models.
 
-Done when: you can see those files in a folder.
+Done when: the app says your account is connected.
 
 
-2. OPEN THE INSTRUCTION WINDOW
+3. OPTIONAL: YOUR OWN API KEYS
 
-  - Open File Explorer and go into that folder.
-  - Click in the address bar at the top, type powershell, press Enter.
+  NVIDIA:  https://build.nvidia.com/       sign in, then Get API Key
+  Gemini:  https://aistudio.google.com/apikey   sign in, then Create API key
 
-A blue or black window opens. This is PowerShell - a window where you give the computer instructions by typing instead of clicking. All the steps below happen here.
+  Paste the key into the app's provider settings, then choose a model.
+  NEVER share your keys with anyone.
+  Full click-by-click steps are in docs/API-KEYS.md.
 
-Done when: you see a line like PS C:\Users\your-name>.
 
+4. INSTALL THE PHONE APP
 
-3. RUN THE SETUP PROGRAM
+  Android: Google Play -> OpenCode by Anomaly Innovations, Inc. -> Install
+  iPhone:  install TestFlight, then open
+           https://testflight.apple.com/join/M9eFEE1q
+           and install OpenCode from TestFlight.
 
-Copy this whole line, paste it into the window, and press Enter:
 
-  powershell -ExecutionPolicy Bypass -File .\install.ps1
+5. PAIR THE PHONE WITH THE PC
 
-That line means "run the setup program in this folder." The first part just tells Windows it is allowed to run a local script.
+  - On the PC, in OpenCode, go to Settings -> Pairing -> Show details.
+  - A QR code appears.
+  - On the phone, open OpenCode and choose Scan QR code.
+  - Scan the code on the PC screen.
 
-The setup does the following, in this order. You do not have to do anything - just read along and wait:
+  Your PC sessions now appear on the phone.
+  The phone is a remote control. The assistant runs on the PC, so keep the PC ON.
+  The QR code works once and expires in 5 minutes. Never share it.
 
-  a. Node.js - a small engine that the other installers need. Like putting the engine in a car before driving.
-  b. OpenCode - the assistant itself, installed so you can launch it from any folder.
-  c. Memory plugin - a notebook add-on, so the assistant remembers things between sessions.
-  d. Java 25 - the fuel Ghidra needs to run.
-  e. Ghidra 12.2 - the x-ray machine. This is a large download (about 550 MB), so it takes the longest. Let it finish; do not close the window.
-  f. REA - the bridge between the assistant and Ghidra. It registers a connection (called MCP - just a technical name for the wire) and installs a "skill," a short instruction sheet teaching the assistant how to use the x-ray properly.
 
-You will see numbered steps with green OK messages.
+6. HOW TO USE IT
 
-Done when: you see "All steps completed" and a NEXT section. If you see a red FAIL, check the fixes at the bottom.
+  - In the PC app, click New session (or +).
+  - Type what you want in plain English, for example:
+      Explain what this project does and write a README.
+  - OpenCode suggests changes. You approve or reject them. You are in control.
+  - Keep chatting. Follow-up questions keep the context.
+  - Open an old session any time to continue it.
 
+  From the phone you can open sessions, send messages by voice, and approve or reject actions.
 
-4. SIGN IN WITH YOUR OWN ACCOUNT
 
-Close that window. Open a NEW PowerShell window (Windows key + X -> PowerShell), then paste:
+7. IF SOMETHING IS WRONG
 
-  opencode auth login
+  Phone will not connect: make sure the PC is on, then scan a fresh QR code.
+  QR code expired: it lasts 5 minutes - show details again.
+  App will not open: restart the PC and open the app again.
+  Sign-in failed: try again with your own account, or use free models.
+  Key rejected: make a new key at the provider's site and paste it again.
 
-A list of providers appears. Pick one and follow the prompts - usually a browser opens so you can log in. An account is like signing into a website; use YOUR OWN login, never anyone else's. Free models are available, so you do not have to pay.
 
-Done when: it says the account is connected. Not ready? Skip this - you can use free models and sign in later by typing /connect inside OpenCode.
+The full guide is START-HERE.md, and the README on the GitHub page.
 
-
-5. CHECK IT, THEN START IT
-
-In PowerShell, paste:
-
-  powershell -ExecutionPolicy Bypass -File .\verify.ps1
-
-You want PASS on every line.
-
-Then start the assistant:
-
-  opencode
-
-A full-screen menu opens.
-
-
-USING IT
-
-Type /help inside OpenCode to see all commands. The useful ones:
-
-  /connect   add or change your account
-  /models    choose which AI model to use
-  Tab        switch between "can change files" and "look only" mode
-  Ctrl+C     stop it mid-action
-  exit       leave OpenCode
-
-Try asking:
-
-  Use REA to look inside this program and tell me what it does. Show me the evidence.
-
-It will investigate and show you what it found, including any limits on what it could see.
-
-
-IF SOMETHING LOOKS WRONG
-
-  'node' is not recognized / 'opencode' is not recognized
-      Close PowerShell and open a new window. That fixes it almost every time.
-
-  winget is not recognized
-      Install Node.js from nodejs.org (LTS) and Java 25 from aws.amazon.com/corretto, then run step 3 again.
-
-  Ghidra download is slow
-      Wait. It is a big file.
-
-  REA says Ghidra or Java is missing
-      Run: npx --yes rea-agents@latest doctor --client opencode --json
-      and follow what it prints.
-
-  Can't sign in
-      Run: opencode auth list   to see what is connected,
-      then: opencode auth login  again.
-
-  Anything else
-      Run the verify.ps1 check from step 5 and read the FAIL line.
-
-
-HOW TO USE IT
-
-  In the folder you want to work in, run: opencode
-  Type what you want in plain English. Review changes, approve or reject.
-  Press Tab for build mode (can edit) vs plan mode (look only).
-  /help lists commands, /models picks a model, /undo rolls back, exit leaves.
-  opencode -c continues the last session.
-  Memory: say "remember that ..." and it keeps it for later sessions.
-  REA: "Use REA to inspect this program and show me the evidence."
-  Full explanation with examples: docs/HOW-TO-USE.md
-
-
-PHONE APP (OPTIONAL)
-
-  Android: Google Play -> OpenCode by Anomaly Innovations, Inc.
-  iPhone:  install TestFlight, then https://testflight.apple.com/join/M9eFEE1q
-  On the PC run: opencode pair --remote
-  Scan the QR code with the app (or paste the link). Works once, expires in 5 minutes.
-  Your PC must stay ON. Same Wi-Fi only: run opencode service set hostname 0.0.0.0
-  once, then opencode pair. Never share the QR code or pairing link.
-  Full steps are in docs/MOBILE-SETUP.md.
-
-
-LATER, TO KEEP IT UPDATED
-
-  opencode upgrade                                          update the assistant
-  npx --yes rea-agents@latest setup --client opencode --yes  refresh REA, then restart OpenCode
-  npx --yes rea-agents@latest doctor --client opencode --json health check
-
-
-OFFICIAL LINKS (all downloads come from these)
-
-  Node.js        https://nodejs.org/    click the green LTS button
-  Java 25        https://downloads.corretto.aws/    Download v.25 -> Windows x64 .msi
-  Java direct    https://corretto.aws/downloads/latest/amazon-corretto-25-x64-windows-jdk.msi
-  Ghidra 12.2    https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build
-                 scroll to Assets, download ghidra_12.2_PUBLIC_20261016.zip
-  Ghidra direct  https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip
-  OpenCode docs  https://opencode.ai/docs
-  REA website    https://rea.tools/
-  REA setup docs https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md
-
-FULL CLICK-BY-CLICK INSTRUCTIONS
-
-  Open the file LINKS-AND-MANUAL-SETUP.md from the folder. It explains, for every
-  step, which button to click, where downloaded files go, how to run an installer,
-  how to unzip Ghidra, and how to paste commands into the black window.
+Optional advanced extras (memory plugin, REA reverse engineering, Ghidra, Java, command line) are in the other docs. You do NOT need them to use OpenCode like a normal AI app.
