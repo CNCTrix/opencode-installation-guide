@@ -2,6 +2,14 @@
 
 This setup works on older hardware as long as the PC is **64-bit Windows 10 build 1809 or later** (or Windows 11). An older GPU does not matter — none of these tools need a modern graphics card.
 
+## You do not need to know the specs first
+
+The installer checks the machine itself. It does not matter whether the CPU is **AMD or Intel** — Node.js, Java 25, Ghidra, and REA all support 64-bit x64 from both manufacturers. You do not need to look up RAM speed, CPU model, or GPU model before starting.
+
+If you are curious, press **Ctrl+Shift+Esc** to open Task Manager → **Performance** tab. But it is not required.
+
+The only thing worth checking is that Windows is **64-bit** and at least **build 1809** (`winver`). If the PC is Windows-on-ARM rather than x64, stop and tell me — that needs a different setup.
+
 ## Minimum vs comfortable
 
 | | Minimum | Comfortable |
