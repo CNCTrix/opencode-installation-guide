@@ -14,6 +14,26 @@ A simple, beginner-friendly guide to setting up **OpenCode** like a normal AI ap
 
 ---
 
+## Will it work on an older Windows 10 gaming PC?
+
+Yes, if the PC meets these official minimums:
+
+| Requirement | Minimum |
+| --- | --- |
+| Operating system | **64-bit Windows 10, build 1809 or later** (or Windows 11) |
+| Processor | 64-bit x64 |
+| RAM | 4 GB minimum (8 GB+ recommended) |
+| Free space | About 10 GB |
+| Internet | Required for downloads and AI models |
+
+Node.js 26, Java 25, Ghidra 12.2, and REA all support Windows 10 x64. You do **not** need a new graphics card or a high-end CPU.
+
+**Limits to know on Windows:** REA's Ghidra support on Windows is a read-only, experimental boundary. It can inspect native PE `.exe`/`.dll` files, DOS MZ programs, and some raw images, but it cannot save Ghidra annotations or use Hopper-only features. JavaScript/web analysis works fully. Normal chatting via the desktop app is unaffected.
+
+If the PC is 32-bit Windows, or Windows 10 older than build 1809, update Windows first. To check: press Windows key + R, type `winver`, press Enter.
+
+---
+
 ## Quick start
 
 ### 1. Install the Windows app

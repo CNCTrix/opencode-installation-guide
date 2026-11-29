@@ -6,6 +6,14 @@ There is no command line in this guide. You do not type commands. You click butt
 
 ---
 
+## Will it work on an older gaming PC?
+
+Yes — if it is **64-bit Windows 10 (version 1809 or newer)** or Windows 11, with at least **4 GB RAM** (8 GB is better) and about **10 GB free space**. To check your Windows version, press Windows key + R, type `winver`, press Enter.
+
+The reverse-engineering extras work on Windows, with one limit: REA can inspect programs read-only on Windows, but cannot save Ghidra annotations or use Hopper-only features. Normal chatting is unaffected.
+
+---
+
 ## 1. Install the Windows app
 
 1. On your PC, open your browser.
