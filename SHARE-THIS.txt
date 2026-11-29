@@ -120,6 +120,18 @@ IF SOMETHING LOOKS WRONG
       Run the verify.ps1 check from step 5 and read the FAIL line.
 
 
+HOW TO USE IT
+
+  In the folder you want to work in, run: opencode
+  Type what you want in plain English. Review changes, approve or reject.
+  Press Tab for build mode (can edit) vs plan mode (look only).
+  /help lists commands, /models picks a model, /undo rolls back, exit leaves.
+  opencode -c continues the last session.
+  Memory: say "remember that ..." and it keeps it for later sessions.
+  REA: "Use REA to inspect this program and show me the evidence."
+  Full explanation with examples: docs/HOW-TO-USE.md
+
+
 PHONE APP (OPTIONAL)
 
   Android: Google Play -> OpenCode by Anomaly Innovations, Inc.

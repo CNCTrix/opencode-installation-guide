@@ -353,6 +353,12 @@ Never share the QR code or pairing link. Full details: `docs/MOBILE-SETUP.md`.
 
 ---
 
+## How to use everything
+
+Once installation is done, read `docs/HOW-TO-USE.md`. It explains the everyday loop, all the commands, the memory plugin, REA prompts and evidence, providers/API keys, phone use, updates, troubleshooting, and example workflows.
+
+---
+
 ## What all these words mean
 
 Short dictionary — you do not need to memorize any of it.

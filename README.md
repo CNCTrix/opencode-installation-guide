@@ -19,6 +19,7 @@ A beginner-friendly, complete installation guide for **OpenCode** on Windows —
 - [Get your own API keys (free)](#get-your-own-api-keys-free)
   - [NVIDIA NIM](#nvidia-nim)
   - [Google Gemini](#google-gemini)
+- [How to use it all](#how-to-use-it-all)
 - [Use REA](#use-rea)
 - [Use it from your phone (iOS and Android)](#use-it-from-your-phone-ios-and-android)
 - [Keep it updated](#keep-it-updated)
@@ -32,6 +33,7 @@ Full documents:
 | --- | --- |
 | [START-HERE.md](START-HERE.md) | The complete beginner guide, every step explained. |
 | [LINKS-AND-MANUAL-SETUP.md](LINKS-AND-MANUAL-SETUP.md) | Official download links and click-by-click instructions for each tool. |
+| [docs/HOW-TO-USE.md](docs/HOW-TO-USE.md) | **How to use everything day to day** — commands, memory, REA workflows, providers, phone, troubleshooting. |
 | [docs/API-KEYS.md](docs/API-KEYS.md) | Detailed API-key walkthroughs for NVIDIA and Gemini. |
 | [docs/MOBILE-SETUP.md](docs/MOBILE-SETUP.md) | iPhone/Android app installation and pairing with your PC. |
 | [SHARE-THIS.txt](SHARE-THIS.txt) | Short plain-text version of the steps. |
@@ -164,6 +166,29 @@ Google AI Studio creates a default project and key for new users after accepting
 Details: [Create a Gemini API key](https://aistudio.google.com/apikey) · [Using Gemini API keys](https://ai.google.dev/gemini-api/docs/api-key)
 
 Full click-by-click versions of both walkthroughs are in [docs/API-KEYS.md](docs/API-KEYS.md).
+
+---
+
+## How to use it all
+
+Once installed, the everyday loop is simple:
+
+1. `cd` into the folder you want to work in.
+2. Run `opencode`.
+3. Type what you want in plain English.
+4. Review the proposed changes and approve or reject them.
+5. Press **Tab** to switch between **build** mode (can change files) and **plan** mode (read-only).
+6. Later, run `opencode -c` to continue the last session.
+
+Inside OpenCode: `/help` lists commands, `/connect` adds a provider, `/models` picks a model, `/undo` rolls back, `Ctrl+C` stops, `exit` leaves.
+
+- **Memory plugin:** just talk naturally — say "remember that…" and ask "what do you remember about…". It works silently between sessions.
+- **REA:** ask it to inspect a program and *show the evidence*. It handles native `.exe`/`.dll` files, JavaScript/Electron apps, .NET assemblies, and websites. See [Use REA](#use-rea) below.
+- **API keys:** get your own free NVIDIA/Gemini keys and connect with `opencode auth login <provider> --method key`. See [Get your own API keys](#get-your-own-api-keys-free).
+- **Phone:** install the app and pair with `opencode pair --remote`. The phone is a remote control; the PC must stay on.
+- **Maintenance:** `opencode upgrade`, REA setup refresh, and the `verify.ps1` checkup.
+
+Full walkthrough — including prompt examples, workflows, troubleshooting, and phone use — is in **[docs/HOW-TO-USE.md](docs/HOW-TO-USE.md)**.
 
 ---
 
