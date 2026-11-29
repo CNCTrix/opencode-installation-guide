@@ -67,7 +67,13 @@ Approve or reject the changes it suggests. That's it — like any other AI app.
 
 ---
 
-## Advanced / optional extras
+## One-time extras setup (optional)
+
+To add the deeper tools — the memory plugin and REA reverse engineering with Ghidra and Java — just **double-click `SETUP-EXTRAS.bat`** in this folder once, click **Yes** if Windows asks permission, and wait. Everything else is automatic. After that, keep using the Windows app normally.
+
+It works on Windows 10/11 gaming PCs. It needs about 10 GB of free space and internet. Ghidra's native binary analysis on Windows has some limits; JavaScript/web analysis works fully.
+
+### Advanced documentation
 
 These are **not needed** to use OpenCode like a normal AI app. They are here only if you want the deeper reverse-engineering setup later:
 

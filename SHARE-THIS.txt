@@ -79,4 +79,12 @@ Done when: the app says your account is connected.
 
 The full guide is START-HERE.md, and the README on the GitHub page.
 
-Optional advanced extras (memory plugin, REA reverse engineering, Ghidra, Java, command line) are in the other docs. You do NOT need them to use OpenCode like a normal AI app.
+OPTIONAL ONE-TIME EXTRAS - if you want the deeper tools I have
+
+  In the folder you downloaded, find SETUP-EXTRAS.bat.
+  Double-click it. Click Yes if Windows asks permission. Wait a few minutes.
+  That one step adds: long-term memory, REA, Ghidra, and Java.
+  It works on a Windows 10/11 gaming PC. Needs about 10 GB free space.
+  You do NOT need this just to chat. It is only for reverse engineering.
+
+Optional advanced details are in the other docs. You do NOT need them to use OpenCode like a normal AI app.

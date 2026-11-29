@@ -117,9 +117,27 @@ From the phone, you can open sessions, send messages (even by voice), and approv
 
 ---
 
-## Advanced extras (optional — skip this)
+## One-time extras setup (optional, but it works on your PC)
 
-The other docs in this repo cover optional extras: command-line setup, the memory plugin, REA reverse-engineering tools, Ghidra, and Java. You do **not** need any of that to use OpenCode like a normal AI app. Come back only if you want those extras later.
+If you want the same deeper tools I have — long-term memory and REA (the x-ray glasses for programs) — there is nothing complicated to type:
+
+1. In the folder you downloaded from GitHub, find the file **SETUP-EXTRAS.bat**.
+2. **Double-click it.**
+3. Click **Yes** if Windows asks permission.
+4. Wait. A black window shows progress. The big download takes a few minutes. Do not close it.
+5. When it says it is finished, close the window and use the OpenCode app like normal.
+
+That is all. After this one-time step, the OpenCode app has the memory plugin and REA available. You still just type messages in the app.
+
+- The extras need about **10 GB of free space** and internet.
+- Ghidra and Java install quietly in the background. You do not open them.
+- On Windows, REA's native binary analysis has some limits, but JavaScript/web analysis and general use work fine.
+
+You do **not** need this to chat with OpenCode. It is only for the deeper reverse-engineering tools.
+
+### Advanced extras (optional — skip this)
+
+The other docs in this repo cover the details: command-line setup, the memory plugin, REA, Ghidra, and Java. You do **not** need any of that to use OpenCode like a normal AI app. Come back only if you want those extras later.
 
 - [README.md](README.md)
 - [docs/HOW-TO-USE.md](docs/HOW-TO-USE.md)
