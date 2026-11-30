@@ -141,7 +141,7 @@ If you want the same deeper tools I have — long-term memory and REA (the x-ray
 2. **Double-click it.**
 3. Click **Yes** if Windows asks permission.
 4. Wait. A black window shows progress. The big download takes a few minutes. Do not close it.
-5. When it says it is finished, close the window. **If OpenCode is already open, close it completely and open it again** — the new tools only load on a fresh start. Then use the app like normal.
+5. When it says it is finished, close the window. **The easiest next step is to restart the PC.** That reloads everything cleanly. If you would rather not, close OpenCode completely and open it again — the new tools only load on a fresh start. Then use the app like normal.
 
 That is all. After this one-time step, the OpenCode app has the memory plugin and REA available. You still just type messages in the app.
 

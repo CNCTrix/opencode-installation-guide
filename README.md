@@ -95,7 +95,7 @@ You are following an old instruction. **Ignore it.** You do not need to paste an
 
 To add the deeper tools — the memory plugin and REA reverse engineering with Ghidra and Java — just **double-click `SETUP-EXTRAS.bat`** in this folder once, click **Yes** if Windows asks permission, and wait. Everything else is automatic.
 
-**After it finishes: close OpenCode completely and open it again.** The new plugin and tools only load on a fresh start. If Windows asked you to sign out, do that first. After the restart, keep using the Windows app normally.
+**After it finishes: the easiest option is to reboot the PC.** That guarantees everything reloads cleanly. If you would rather not reboot, close OpenCode completely and open it again — the new plugin and tools only load on a fresh start. After that, use the Windows app normally.
 
 It works on Windows 10/11 gaming PCs. It needs about 10 GB of free space and internet. Ghidra's native binary analysis on Windows has some limits; JavaScript/web analysis works fully.
 

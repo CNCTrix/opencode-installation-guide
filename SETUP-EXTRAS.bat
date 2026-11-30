@@ -26,9 +26,10 @@ echo.
 echo  ------------------------------------------------------------
 echo  Extras setup finished. You can close this window.
 echo.
-echo  IMPORTANT: If OpenCode is already open, CLOSE IT COMPLETELY
-echo  and open it again. The new tools only load on a fresh start.
-echo  If Windows asked you to sign out earlier, do that too.
+echo  IMPORTANT: The easiest next step is to RESTART THE PC.
+echo  That reloads everything cleanly. If you would rather not,
+echo  close OpenCode completely and open it again. The new tools
+echo  only load on a fresh start.
 echo  ------------------------------------------------------------
 echo.
 pause
