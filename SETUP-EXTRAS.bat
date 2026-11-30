@@ -25,7 +25,10 @@ powershell -ExecutionPolicy Bypass -File "%~dp0install.ps1"
 echo.
 echo  ------------------------------------------------------------
 echo  Extras setup finished. You can close this window.
-echo  Now open the OpenCode desktop app and chat like normal.
+echo.
+echo  IMPORTANT: If OpenCode is already open, CLOSE IT COMPLETELY
+echo  and open it again. The new tools only load on a fresh start.
+echo  If Windows asked you to sign out earlier, do that too.
 echo  ------------------------------------------------------------
 echo.
 pause
