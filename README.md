@@ -99,7 +99,9 @@ It works on Windows 10/11 gaming PCs. It needs about 10 GB of free space and int
 
 ### Advanced documentation
 
-These are **not needed** to use OpenCode like a normal AI app. They are here only if you want the deeper reverse-engineering setup later:
+These are **not needed** to use OpenCode like a normal AI app. They are here only if you want the deeper reverse-engineering setup later.
+
+**Important:** these are **documentation pages**, not install buttons. Clicking a link opens a page you can read — it does not install anything. The extras themselves are installed by **double-clicking `SETUP-EXTRAS.bat`** in the folder you downloaded:
 
 | Document | What it covers |
 | --- | --- |
