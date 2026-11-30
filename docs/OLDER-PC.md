@@ -2,6 +2,20 @@
 
 This setup works on older hardware as long as the PC is **64-bit Windows 10 build 1809 or later** (or Windows 11). An older GPU does not matter — none of these tools need a modern graphics card.
 
+## One disk is fine
+
+You do **not** need a second drive. On a single-disk PC, create a folder such as:
+
+```
+C:\Projects
+```
+
+and keep all your project folders there. OpenCode does not care which drive a project lives on — you simply open the app in that folder.
+
+OpenCode chat sessions are **not** stored in your projects folder. They live in OpenCode's own data folder under your user profile (by default `C:\Users\<your-name>\.local\share\opencode`). The optional memory plugin also uses a sensible default on the system drive. Our installer puts Ghidra in `C:\Tools`. Nothing in this setup requires a `G:` drive.
+
+If you want your projects in `Documents\Projects` instead, that works too. The path is entirely your choice.
+
 ## You do not need to know the specs first
 
 The installer checks the machine itself. It does not matter whether the CPU is **AMD or Intel** — Node.js, Java 25, Ghidra, and REA all support 64-bit x64 from both manufacturers. You do not need to look up RAM speed, CPU model, or GPU model before starting.
