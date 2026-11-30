@@ -79,6 +79,10 @@ Type what you want in plain English:
 
 Approve or reject the changes it suggests. That's it — like any other AI app.
 
+### If you see an error about `.\install.ps1`
+
+You are following an old instruction. **Ignore it.** You do not need to paste anything into PowerShell to use OpenCode. For the optional extras, download the current ZIP from this page again and **double-click `SETUP-EXTRAS.bat`** in the extracted folder. That's all.
+
 ---
 
 ## The simple guide

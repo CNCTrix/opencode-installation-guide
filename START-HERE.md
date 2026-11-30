@@ -6,6 +6,14 @@ There is no command line in this guide. You do not type commands. You click butt
 
 ---
 
+## If someone told you to paste `powershell -ExecutionPolicy Bypass -File .\install.ps1`
+
+Ignore it. That is an old instruction and it only works if you already opened PowerShell inside the extracted folder. **You do not need to type anything into PowerShell.**
+
+For the optional extras, go to the GitHub page, download the current ZIP, extract it, and **double-click `SETUP-EXTRAS.bat`**. For everything else, just use the Windows app.
+
+---
+
 ## Will it work on an older gaming PC?
 
 Yes — if it is **64-bit Windows 10 (version 1809 or newer)** or Windows 11, with at least **4 GB RAM** (8 GB is better) and about **10 GB free space**. To check your Windows version, press Windows key + R, type `winver`, press Enter.
